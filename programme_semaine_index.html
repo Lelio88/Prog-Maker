@@ -185,6 +185,7 @@
       const start = document.getElementById('startTime').value;
       const end = document.getElementById('endTime').value;
       if(!start || !end){ alert('Renseigne les heures.'); return; }
+      if(start >= end){ alert('L\'heure de fin doit être après l\'heure de début.'); return; }
       const gameName = document.getElementById('gameInput').value.trim();
       const g = findGameByName(gameName);
       if(!g){ alert('Jeu inconnu. Choisis un jeu présent dans la liste.'); return; }
@@ -193,8 +194,7 @@
         // create container inside column
         const col = columns[d];
         // remove previous inside this column: behaviour "fixe" = un seul par colonne at a time
-        const existing = col.querySelector('.game-pill');
-        if(existing) existing.remove();
+        col.querySelectorAll('.game-pill,.time-badge').forEach(n=>n.remove());
 
         const pill = document.createElement('div');
         pill.className='game-pill';
