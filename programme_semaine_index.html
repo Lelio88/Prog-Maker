@@ -53,12 +53,15 @@
 
     /* small helper */
     .muted{opacity:0.8;font-size:13px}
+    .legal{margin-top:16px;max-width:1765px}
+    .legal summary{cursor:pointer}
+    .legal a{color:#8cc4ff}
   </style>
 </head>
 <body>
   <h1 style="font-family: Impact, Haettenschweiler, 'Arial Black', sans-serif">Prototype : placer des jeux dans les colonnes</h1>
   <div class="stage-wrapper">
-    <div id="stage" aria-label="Zone planning (taille fixe 1365x768)">
+    <div id="stage" role="region" aria-label="Zone planning (taille fixe 1365x768)">
       <!-- on créera 7 colonnes superposées, positionnées par JS -->
     </div>
 
@@ -72,11 +75,11 @@
       </fieldset>
 
       <div class="form-row">
-        <label>Heure début</label>
+        <label for="startTime">Heure début</label>
         <input type="time" id="startTime" value="20:00">
       </div>
       <div class="form-row">
-        <label>Heure fin</label>
+        <label for="endTime">Heure fin</label>
         <input type="time" id="endTime" value="22:00">
       </div>
 
@@ -103,6 +106,17 @@
       <div class="muted">Remplace <code>Background.png</code> par ton image (déjà fournie). Les logos de jeux sont simulés par des blocs colorés. Tu peux remplacer la structure <code>games</code> dans le fichier (ici inline).</div>
     </div>
   </div>
+
+  <!-- Mentions légales (LCEN art. 6-III-2 : éditeur non professionnel, hébergeur identifié).
+       Hors de #stage : n'apparaît jamais dans l'export PNG. -->
+  <footer class="legal muted">
+    <details>
+      <summary>Mentions légales et confidentialité</summary>
+      <p><strong>Éditeur</strong> : site personnel, non professionnel. Contact : <a href="mailto:heianenterpriseyt@gmail.com">heianenterpriseyt@gmail.com</a>.</p>
+      <p><strong>Hébergeur</strong> : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — +1 877 448 4820 — <a href="https://github.com">github.com</a>.</p>
+      <p><strong>Données personnelles</strong> : aucune donnée n'est collectée, enregistrée ni envoyée à un serveur. Le planning n'existe que dans la page ouverte, et l'image est générée sur ton appareil. Aucun cookie, aucune mesure d'audience. GitHub, en tant qu'hébergeur, peut journaliser les adresses IP des visiteurs pour la sécurité du service.</p>
+    </details>
+  </footer>
 
   <script>
     /************************************************************************
